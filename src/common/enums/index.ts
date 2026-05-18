@@ -34,3 +34,8 @@ export enum SYS_USER_REALATION {
   PARTNER = "partner",
   OTHER = "other",
 }
+export enum SYS_STORY_TYPE{
+    Image="image",
+    Video="video",
+    Text="text"
+}

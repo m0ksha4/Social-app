@@ -15,6 +15,9 @@ export class PostService{
         private readonly cacheProvider:ICacheProvider,
         private readonly firebaPushNOtificationProvider:FirebaPushNOtificationProvider
      ){}
+    async getPost(postId:Types.ObjectId){
+       return await this.postRepository.getOne({_id:postId},{},{populate:{path:"userId"}})
+    }     
     async create(createPostDTO:CreatePostDTO,userId:Types.ObjectId){
     return  await this.postRepository.create({...createPostDTO,userId})
     }

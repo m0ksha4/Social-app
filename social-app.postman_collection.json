@@ -515,6 +515,82 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "uploadFile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profile-pic",
+                  "type": "file",
+                  "uuid": "ba2742f2-8d3a-4adf-a8dc-685017b0e1ae",
+                  "src": "/C:/Users/Mohamed Ebrahim/OneDrive/الصور/flowers.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/user/profile-pic",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "profile-pic"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "story",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"type\":\"image\",\r\n    \"media\":\"url:vkjhugkgjvkvkhuhk.png\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/story/add",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "story",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }

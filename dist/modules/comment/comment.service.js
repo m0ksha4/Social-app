@@ -77,6 +77,13 @@ class CreateComment {
         const newData = await this.commentRepository.updateOne({ _id: id }, { ...updateCommentDTO });
         return newData;
     }
+    async getComment(commentId) {
+        return await this.commentRepository.getOne({ _id: commentId }, {}, { populate: [
+                { path: "userId" },
+                { path: "postId", populate: { path: "userId" } }
+            ]
+        });
+    }
 }
 exports.CreateComment = CreateComment;
 exports.default = new CreateComment(new post_repository_1.PostRepository(), new comment_repository_1.CommentRepository());

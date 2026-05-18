@@ -68,6 +68,14 @@ export class CreateComment {
        
        return newData
     }
+   async getComment(commentId:Types.ObjectId){
+   return await this.commentRepository.getOne({_id:commentId},{},{populate:
+      [
+        {path:"userId"},
+        {path:"postId",populate:{path:"userId"}}
+      ]
+    })
+   }
 }
 
 export default new CreateComment(

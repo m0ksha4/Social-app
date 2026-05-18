@@ -5,6 +5,6 @@ const config =
 JSON.parse(
     fs.readFileSync(
         path.resolve(
-           "./src/config/social-app-80f4b-firebase-adminsdk-fbsvc-8c2522e29d")
+           "./src/config/social-app-80f4b-firebase-adminsdk-fbsvc-8c2522e29d.json")
         ) as unknown as string)
 export const firebaPushNOtificationProvider = new FirebaPushNOtificationProvider (config)

@@ -40,5 +40,5 @@ exports.firebaPushNOtificationProvider = void 0;
 const fs = __importStar(require("fs"));
 const firebase_service_1 = require("./firebase.service");
 const path_1 = __importDefault(require("path"));
-const config = JSON.parse(fs.readFileSync(path_1.default.resolve("./src/config/social-app-80f4b-firebase-adminsdk-fbsvc-8c2522e29d")));
+const config = JSON.parse(fs.readFileSync(path_1.default.resolve("./src/config/social-app-80f4b-firebase-adminsdk-fbsvc-8c2522e29d.json")));
 exports.firebaPushNOtificationProvider = new firebase_service_1.FirebaPushNOtificationProvider(config);

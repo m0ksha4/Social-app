@@ -1,11 +1,16 @@
 import express, { NextFunction, Request, Response } from "express"
-import { authRouter, blockRouter, commentRouter, postRouter, requestRouter } from "./modules"
+import { authRouter, blockRouter, commentRouter, postRouter, requestRouter, storyRouter, userRouter } from "./modules"
 import { BadRequestExcepation, NotFoundExcepation } from "./common"
 import { connectDB } from "./DB/connection"
 import { redisConnect } from "./DB/redis.connect"
 import { s3CloudProvider } from "./common/cloud/s3/init"
 import { pipeline } from "node:stream"
 import { promisify } from "node:util"
+import { createHandler } from "graphql-http/lib/use/express"
+import {GraphQLObjectType, GraphQLSchema} from "graphql"
+import { userMutation, userGQLQuery } from "./modules/user/graphql/user.gql.query"
+import { postGQLQuery } from "./modules/post/graphQl/post.gql.query"
+import { commentQuery } from "./modules/comment/graphql/comment.query.gql"
 const pipelinePromise=promisify(pipeline)
 export function bootstrap() {
   const app = express()
@@ -21,6 +26,25 @@ export function bootstrap() {
   //connect to DB
   connectDB()
   redisConnect()
+  let query=new GraphQLObjectType({
+    name:"RootQuery",
+    fields:{
+      ...userGQLQuery,
+      ...postGQLQuery,
+      ...commentQuery
+    }
+  })
+  let mutation=new GraphQLObjectType({
+    name:"RootMetation",
+    fields:{
+           ...userMutation
+          }
+  })
+  let schema = new GraphQLSchema({
+    query,
+    mutation
+  })
+  app.all("/graphql",createHandler({schema}))
   app.use(express.json())
 //routing app
 app.use("/auth",authRouter)
@@ -28,6 +52,8 @@ app.use("/post",postRouter)
 app.use("/comment",commentRouter)
 app.use("/request",requestRouter)
 app.use("/block",blockRouter)
+app.use("/user",userRouter)
+app.use("/story",storyRouter)
 
 
 //global error handler

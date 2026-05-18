@@ -17,6 +17,9 @@ class PostService {
         this.cacheProvider = cacheProvider;
         this.firebaPushNOtificationProvider = firebaPushNOtificationProvider;
     }
+    async getPost(postId) {
+        return await this.postRepository.getOne({ _id: postId }, {}, { populate: { path: "userId" } });
+    }
     async create(createPostDTO, userId) {
         return await this.postRepository.create({ ...createPostDTO, userId });
     }

@@ -26,7 +26,7 @@ export abstract class  AbstractRepository<T>{
         filter:QueryFilter<T>,
         updateData: UpdateQuery<T>,
         options:QueryOptions={}){
-            options.returnDocument="after"
+            // options.returnDocument="after"
         return this._model.findOneAndUpdate(filter,updateData,options)
     }
     // public async updateMany(
