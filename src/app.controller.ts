@@ -11,6 +11,7 @@ import {GraphQLObjectType, GraphQLSchema} from "graphql"
 import { userMutation, userGQLQuery } from "./modules/user/graphql/user.gql.query"
 import { postGQLQuery } from "./modules/post/graphQl/post.gql.query"
 import { commentQuery } from "./modules/comment/graphql/comment.query.gql"
+import { postMutationGQl } from "./modules/post/graphQl/post.mutation.gql"
 const pipelinePromise=promisify(pipeline)
 export function bootstrap() {
   const app = express()
@@ -37,7 +38,7 @@ export function bootstrap() {
   let mutation=new GraphQLObjectType({
     name:"RootMetation",
     fields:{
-           ...userMutation
+           ...postMutationGQl
           }
   })
   let schema = new GraphQLSchema({

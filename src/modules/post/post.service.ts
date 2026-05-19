@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
-import { AddReactionDTO, CreatePostDTO } from "./post.dto";
+import { AddReactionDTO, CreatePostDTO, UpdatePostDTO } from "./post.dto";
 import { PostRepository } from "../../DB/models/post/post.repository";
-import { NotFoundExcepation, ON_MODEL } from "../../common";
+import { NotFoundExcepation, ON_MODEL, UnAutorizedExcepation } from "../../common";
 import { UserReactionRepository } from "../../DB/models/user-reaction/user-reaction.repository";
 import { ICacheProvider } from "../../common/cache/cache.interface";
 import { FirebaPushNOtificationProvider } from "../../common/notification/firebase/firebase.service";
@@ -71,8 +71,29 @@ if(!userReaction){
         body:`${userId.toString()} has react to your post by ${addReactionDTO.reaction}`
     })
     return ;}
-    
-}
+    async updatePost(postId:Types.ObjectId,userId:Types.ObjectId,data:any){
+        //check post existence
+       const postExist= await this.postRepository.getOne({_id:postId})
+       if(!postExist){
+        throw new NotFoundExcepation("post not found")}
+        // validation to update 
+        if (postExist.userId.toString() !== userId.toString()) {
+         throw new UnAutorizedExcepation("Unauthorized");
+           }
+       // update post
+       return await this.postRepository.updateOne({_id:postId},data,{returnDocument:"after"}) 
+    }
+    async deletePost(postId:Types.ObjectId,userId:Types.ObjectId){
+         //check post existence
+       const postExist= await this.postRepository.getOne({_id:postId})
+       if(!postExist){
+        throw new NotFoundExcepation("post not found")}
+        // validation to update 
+        if (postExist.userId.toString() !== userId.toString()) {
+         throw new UnAutorizedExcepation("Unauthorized");}
+         // deleted post 
+        return await this.postRepository.delete({_id:postId})
+}}
 export default new PostService(
     new PostRepository(),
 new UserReactionRepository(),

@@ -17,6 +17,7 @@ const graphql_1 = require("graphql");
 const user_gql_query_1 = require("./modules/user/graphql/user.gql.query");
 const post_gql_query_1 = require("./modules/post/graphQl/post.gql.query");
 const comment_query_gql_1 = require("./modules/comment/graphql/comment.query.gql");
+const post_mutation_gql_1 = require("./modules/post/graphQl/post.mutation.gql");
 const pipelinePromise = (0, node_util_1.promisify)(node_stream_1.pipeline);
 function bootstrap() {
     const app = (0, express_1.default)();
@@ -44,7 +45,7 @@ function bootstrap() {
     let mutation = new graphql_1.GraphQLObjectType({
         name: "RootMetation",
         fields: {
-            ...user_gql_query_1.userMutation
+            ...post_mutation_gql_1.postMutationGQl
         }
     });
     let schema = new graphql_1.GraphQLSchema({

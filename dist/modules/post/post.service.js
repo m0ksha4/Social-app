@@ -68,6 +68,32 @@ class PostService {
         });
         return;
     }
+    async updatePost(postId, userId, data) {
+        //check post existence
+        const postExist = await this.postRepository.getOne({ _id: postId });
+        if (!postExist) {
+            throw new common_1.NotFoundExcepation("post not found");
+        }
+        // validation to update 
+        if (postExist.userId.toString() !== userId.toString()) {
+            throw new common_1.UnAutorizedExcepation("Unauthorized");
+        }
+        // update post
+        return await this.postRepository.updateOne({ _id: postId }, data, { returnDocument: "after" });
+    }
+    async deletePost(postId, userId) {
+        //check post existence
+        const postExist = await this.postRepository.getOne({ _id: postId });
+        if (!postExist) {
+            throw new common_1.NotFoundExcepation("post not found");
+        }
+        // validation to update 
+        if (postExist.userId.toString() !== userId.toString()) {
+            throw new common_1.UnAutorizedExcepation("Unauthorized");
+        }
+        // deleted post 
+        return await this.postRepository.delete({ _id: postId });
+    }
 }
 exports.PostService = PostService;
 exports.default = new PostService(new post_repository_1.PostRepository(), new user_reaction_repository_1.UserReactionRepository(), init_2.redisCacheProvider, init_1.firebaPushNOtificationProvider);

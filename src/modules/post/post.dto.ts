@@ -12,6 +12,10 @@ export interface AddReactionDTO{
     postId:Types.ObjectId,
     reaction:SYS_REACTION
 }
+export interface  UpdatePostDTO{
+    content:String,
+ attachments?:[String]
+}
 export const createPostSchema=z.object({
     content:z.string().optional(),
     attachments:z.array(z.string()).optional()}).refine((data)=>{
