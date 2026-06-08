@@ -7,11 +7,13 @@ import { s3CloudProvider } from "./common/cloud/s3/init"
 import { pipeline } from "node:stream"
 import { promisify } from "node:util"
 import { createHandler } from "graphql-http/lib/use/express"
-import {GraphQLObjectType, GraphQLSchema} from "graphql"
-import { userMutation, userGQLQuery } from "./modules/user/graphql/user.gql.query"
+import {GraphQLError, GraphQLObjectType, GraphQLSchema} from "graphql"
+import { userGQLQuery } from "./modules/user/graphql/user.gql.query"
 import { postGQLQuery } from "./modules/post/graphQl/post.gql.query"
 import { commentQuery } from "./modules/comment/graphql/comment.query.gql"
 import { postMutationGQl } from "./modules/post/graphQl/post.mutation.gql"
+import { RealTimeGateWay } from "./common/realtime-gateway/realtime.gateway"
+import cors from 'cors'
 const pipelinePromise=promisify(pipeline)
 export function bootstrap() {
   const app = express()
@@ -22,8 +24,8 @@ export function bootstrap() {
     const fileExist=await s3CloudProvider.getFile(key)
     if(!fileExist){throw new NotFoundExcepation("file not found")}
     await pipelinePromise(fileExist,res)
-
   })
+  app.use(cors({origin:"*"}))
   //connect to DB
   connectDB()
   redisConnect()
@@ -36,7 +38,7 @@ export function bootstrap() {
     }
   })
   let mutation=new GraphQLObjectType({
-    name:"RootMetation",
+    name:"RootMutation",
     fields:{
            ...postMutationGQl
           }
@@ -45,7 +47,20 @@ export function bootstrap() {
     query,
     mutation
   })
-  app.all("/graphql",createHandler({schema}))
+  app.all("/graphql",createHandler({
+  context:(req)=>{
+    const headers = req.headers
+    return {headers}
+  },
+    schema,
+    formatError:(error)=>{
+      return{
+        message:error.message,
+        success:false,
+        statusCode:error.cause || 500 
+      } as unknown as GraphQLError
+    }
+         }))
   app.use(express.json())
 //routing app
 app.use("/auth",authRouter)
@@ -73,7 +88,9 @@ stack:error.stack
 
 //App listening
 })
-  app.listen(port, () => {
+ const server = app.listen(port, () => {
     console.log(`App Running On Port ${port}`)
   })
+  const realTimeGateWay = new RealTimeGateWay(server)
+  const io = realTimeGateWay.io
 }

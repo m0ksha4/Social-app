@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SYS_STORY_TYPE = exports.SYS_USER_REALATION = exports.ON_MODEL = exports.SYS_REACTION = exports.SYS_PROVIDER = exports.SYS_GENDER = exports.SYS_ROLE = void 0;
+exports.SYS_CHAT_TYPE = exports.SYS_STORY_TYPE = exports.SYS_USER_REALATION = exports.ON_MODEL = exports.SYS_REACTION = exports.SYS_PROVIDER = exports.SYS_GENDER = exports.SYS_ROLE = void 0;
 var SYS_ROLE;
 (function (SYS_ROLE) {
     SYS_ROLE[SYS_ROLE["user"] = 0] = "user";
@@ -48,3 +48,8 @@ var SYS_STORY_TYPE;
     SYS_STORY_TYPE["Video"] = "video";
     SYS_STORY_TYPE["Text"] = "text";
 })(SYS_STORY_TYPE || (exports.SYS_STORY_TYPE = SYS_STORY_TYPE = {}));
+var SYS_CHAT_TYPE;
+(function (SYS_CHAT_TYPE) {
+    SYS_CHAT_TYPE["private"] = "private";
+    SYS_CHAT_TYPE["group"] = "group";
+})(SYS_CHAT_TYPE || (exports.SYS_CHAT_TYPE = SYS_CHAT_TYPE = {}));

@@ -18,6 +18,8 @@ const user_gql_query_1 = require("./modules/user/graphql/user.gql.query");
 const post_gql_query_1 = require("./modules/post/graphQl/post.gql.query");
 const comment_query_gql_1 = require("./modules/comment/graphql/comment.query.gql");
 const post_mutation_gql_1 = require("./modules/post/graphQl/post.mutation.gql");
+const realtime_gateway_1 = require("./common/realtime-gateway/realtime.gateway");
+const cors_1 = __importDefault(require("cors"));
 const pipelinePromise = (0, node_util_1.promisify)(node_stream_1.pipeline);
 function bootstrap() {
     const app = (0, express_1.default)();
@@ -31,6 +33,7 @@ function bootstrap() {
         }
         await pipelinePromise(fileExist, res);
     });
+    app.use((0, cors_1.default)({ origin: "*" }));
     //connect to DB
     (0, connection_1.connectDB)();
     (0, redis_connect_1.redisConnect)();
@@ -43,7 +46,7 @@ function bootstrap() {
         }
     });
     let mutation = new graphql_1.GraphQLObjectType({
-        name: "RootMetation",
+        name: "RootMutation",
         fields: {
             ...post_mutation_gql_1.postMutationGQl
         }
@@ -52,7 +55,20 @@ function bootstrap() {
         query,
         mutation
     });
-    app.all("/graphql", (0, express_2.createHandler)({ schema }));
+    app.all("/graphql", (0, express_2.createHandler)({
+        context: (req) => {
+            const headers = req.headers;
+            return { headers };
+        },
+        schema,
+        formatError: (error) => {
+            return {
+                message: error.message,
+                success: false,
+                statusCode: error.cause || 500
+            };
+        }
+    }));
     app.use(express_1.default.json());
     //routing app
     app.use("/auth", modules_1.authRouter);
@@ -72,7 +88,9 @@ function bootstrap() {
         });
         //App listening
     });
-    app.listen(port, () => {
+    const server = app.listen(port, () => {
         console.log(`App Running On Port ${port}`);
     });
+    const realTimeGateWay = new realtime_gateway_1.RealTimeGateWay(server);
+    const io = realTimeGateWay.io;
 }

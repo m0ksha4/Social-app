@@ -16,3 +16,14 @@ export const isValid=(schema : ZodObject)=>{
     }
  
 }
+
+export const isValidGQL=async(schema : ZodObject,args:unknown)=>{
+ const result=await schema.safeParseAsync(args)
+ if(!result.success){
+    const errorMessages=result.error.issues.map((issue)=>({
+        path:issue.path[0] as string,
+    message:issue.message}))
+    throw new BadRequestExcepation("validation erro",errorMessages )
+ }
+ 
+}

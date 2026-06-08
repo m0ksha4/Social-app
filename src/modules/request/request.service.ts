@@ -1,13 +1,13 @@
 import { Types } from "mongoose";
 import { requestRepo, RequestRepository } from "../../DB/models/request/request.repository";
 import { BadRequestExcepation, ConflictExcepation, NotFoundExcepation, UnAutorizedExcepation } from "../../common";
-import { userFriendRepo, UserFriendRepositort } from "../../DB/models/user-friend/user-friend.repository";
+import { userFriendRepo, UserFriendRepository } from "../../DB/models/user-friend/user-friend.repository";
 import { blockRepo, BlockRepository } from "../../DB/models/block/block.repository";
 
 export class RequestService{
     constructor(
         private readonly requestRepository:RequestRepository,
-        private readonly userFriendRepository:UserFriendRepositort,
+        private readonly userFriendRepository:UserFriendRepository,
          private readonly blockRepository:BlockRepository
     ){}
     //send Request

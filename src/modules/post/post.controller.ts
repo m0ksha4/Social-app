@@ -4,13 +4,14 @@ import { Types } from "mongoose";
 import { isValid } from "../../middleware/validation.middleware";
 import { createPostSchema } from "./post.dto";
 import { default as commentRouter } from "../comment/comment.controller";
+import { isAuthenticate } from "../../middleware";
 const router =Router()
 //:postId/comment
 router.use("/:postId/comment",commentRouter)
-router.post("/",isValid(createPostSchema),async (req:Request,res:Response,next:NextFunction)=>{
+router.post("/",isAuthenticate,isValid(createPostSchema),async (req:Request,res:Response,next:NextFunction)=>{
    const createdPost = await postService.create(
     req.body,
-    new Types.ObjectId("69e3e918d5ed872351ddc326"))
+    new Types.ObjectId(req.user.sub))
   return res.status(201).json({
         message:"post created successfuly",
         success:true
@@ -18,10 +19,10 @@ router.post("/",isValid(createPostSchema),async (req:Request,res:Response,next:N
     })
 })
 
-router.post("/reaction",async (req:Request,res:Response,next:NextFunction)=>{
+router.post("/reaction",isAuthenticate,async (req:Request,res:Response,next:NextFunction)=>{
    await postService.addReaction(
     req.body,
-    new Types.ObjectId("69e3e918d5ed872351ddc326"))
+    new Types.ObjectId(req.user.sub))
   return res.sendStatus(204)
 })
 export default router

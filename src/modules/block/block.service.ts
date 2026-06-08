@@ -1,13 +1,13 @@
 import { Types } from "mongoose";
 import { blockRepo, BlockRepository } from "../../DB/models/block/block.repository";
 import { BadRequestExcepation, NotFoundExcepation } from "../../common";
-import { userFriendRepo, UserFriendRepositort } from "../../DB/models/user-friend/user-friend.repository";
+import { userFriendRepo, UserFriendRepository } from "../../DB/models/user-friend/user-friend.repository";
 import { userRepo, UserRepository } from "../../DB/models/user/user.repository";
 
 export class BlockService{
     constructor(
         private readonly blockRepository:BlockRepository,
-        private readonly userFriendRepository:UserFriendRepositort,
+        private readonly userFriendRepository:UserFriendRepository,
         private userRepository : UserRepository){}
    async blockUser(blockerId:Types.ObjectId,blockedId:Types.ObjectId){
         //check blocker != blocked

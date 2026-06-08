@@ -3,15 +3,25 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const init_1 = require("../../common/cloud/s3/init");
 const user_repository_1 = require("../../DB/models/user/user.repository");
 const common_1 = require("../../common");
+const user_friend_repository_1 = require("../../DB/models/user-friend/user-friend.repository");
 class UserService {
     cloudProvider;
     userRepository;
-    constructor(cloudProvider, userRepository) {
+    userFriendRepository;
+    constructor(cloudProvider, userRepository, userFriendRepository) {
         this.cloudProvider = cloudProvider;
         this.userRepository = userRepository;
+        this.userFriendRepository = userFriendRepository;
     }
     async getProfile(userId) {
-        return await this.userRepository.getOne({ _id: userId });
+        const user = await this.userRepository.getOne({ _id: userId });
+        const friend = await this.userFriendRepository.getAll({
+            $or: [
+                { user: userId },
+                { friend: userId }
+            ]
+        }, {}, { populate: [{ path: "user" }, { path: "friend" }] });
+        return { user, friend };
     }
     async uploadPrifilePic(file, userId) {
         if (!file) {
@@ -29,4 +39,4 @@ class UserService {
             await this.cloudProvider.deleteFile(user.profilePic);
     }
 }
-exports.default = new UserService(init_1.s3CloudProvider, user_repository_1.userRepo);
+exports.default = new UserService(init_1.s3CloudProvider, user_repository_1.userRepo, user_friend_repository_1.userFriendRepo);

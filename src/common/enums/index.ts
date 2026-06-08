@@ -39,3 +39,7 @@ export enum SYS_STORY_TYPE{
     Video="video",
     Text="text"
 }
+export enum SYS_CHAT_TYPE {
+    private="private",
+    group="group"
+}

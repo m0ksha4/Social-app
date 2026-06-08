@@ -178,11 +178,21 @@
         {
           "name": "create post",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n   \r\n   \r\n}",
+              "raw": "{\r\n    \"content\":\"hi everybody\",\r\n    \"attachments\":[\"sdg\",\"sdgsgsedgwse\",\"dsgwewtgfwegreawesegwe\"]\r\n   \r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -210,6 +220,16 @@
         {
           "name": "react to post",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
@@ -247,11 +267,21 @@
         {
           "name": "create comment || reply",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"content\":\"yes bro \",\r\n    \"attachment\":\"sdggfjygjjjgj\"\r\n   \r\n}",
+              "raw": "{\r\n    \"content\":\"1.4\",\r\n    \"attachment\":\"hjmjkfchgcfgcthyjhuki,.hjgfhdsdfhj\"\r\n   \r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -259,7 +289,7 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:3000/comment/69e781e4eedb2e12c1075637",
+              "raw": "http://127.0.0.1:3000/post/69e78248eedb2e12c1075638/comment/69ee01a25d467eea7c35eeb6",
               "protocol": "http",
               "host": [
                 "127",
@@ -269,8 +299,10 @@
               ],
               "port": "3000",
               "path": [
+                "post",
+                "69e78248eedb2e12c1075638",
                 "comment",
-                "69e781e4eedb2e12c1075637"
+                "69ee01a25d467eea7c35eeb6"
               ]
             }
           },
@@ -279,6 +311,16 @@
         {
           "name": "add-reaction",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
@@ -311,6 +353,16 @@
         {
           "name": "get-all-comments",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -334,10 +386,20 @@
         {
           "name": "deleteComment",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:3000/comment/69ee01d55d467eea7c35eeb7",
+              "raw": "http://127.0.0.1:3000/comment/69ee01a25d467eea7c35eeb6",
               "protocol": "http",
               "host": [
                 "127",
@@ -348,7 +410,7 @@
               "port": "3000",
               "path": [
                 "comment",
-                "69ee01d55d467eea7c35eeb7"
+                "69ee01a25d467eea7c35eeb6"
               ]
             }
           },
@@ -357,6 +419,16 @@
         {
           "name": "updateComment",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "PATCH",
             "header": [],
             "body": {
@@ -394,6 +466,16 @@
         {
           "name": "sendRequest",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "url": {
@@ -417,10 +499,20 @@
         {
           "name": "acceptRequest",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:3000/request/accept/69f4a446539378f60a8a3a47",
+              "raw": "http://127.0.0.1:3000/request/accept/69f50d565a96a09de27b7ae4",
               "protocol": "http",
               "host": [
                 "127",
@@ -432,7 +524,7 @@
               "path": [
                 "request",
                 "accept",
-                "69f4a446539378f60a8a3a47"
+                "69f50d565a96a09de27b7ae4"
               ]
             }
           },
@@ -441,6 +533,16 @@
         {
           "name": "declineRequest",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -465,6 +567,16 @@
         {
           "name": "remove",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -494,6 +606,16 @@
         {
           "name": "blockUser",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "url": {
@@ -548,6 +670,44 @@
               "path": [
                 "user",
                 "profile-pic"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1vcmFAZ21haWwuY29tIiwic3ViIjoiNjllOTAyM2E4M2Q2OGFlNDhlZGZjYTE4IiwiaWF0IjoxNzgwMjU2MDEwLCJleHAiOjE3ODAyNTk2MTB9.23nW3wndnsYfB1Uscizu9YD6UX0ymXPCvSz83GK2cmc",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:3000/user",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "user"
               ]
             }
           },

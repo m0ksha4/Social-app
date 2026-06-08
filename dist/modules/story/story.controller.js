@@ -6,9 +6,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const story_service_1 = __importDefault(require("./story.service"));
 const mongoose_1 = require("mongoose");
+const middleware_1 = require("../../middleware");
 const router = (0, express_1.Router)();
-router.post("/add", async (req, res, next) => {
-    const story = await story_service_1.default.add(new mongoose_1.Types.ObjectId("69e3e918d5ed872351ddc326"), req.body);
+router.post("/add", middleware_1.isAuthenticate, async (req, res, next) => {
+    const story = await story_service_1.default.add(new mongoose_1.Types.ObjectId(req.user.sub), req.body);
     res.status(201).json({ success: true, data: story });
 });
 exports.default = router;

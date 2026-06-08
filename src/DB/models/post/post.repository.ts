@@ -7,3 +7,5 @@ constructor(){
     super(Post)
 }
 }
+
+export const postRepo = new PostRepository() 
